@@ -22,15 +22,18 @@ This repository contains the backend API built with NestJS and TypeScript.
 ```text
 backend/
 ├── src/
-│   ├── app.controller.ts
-│   ├── app.controller.spec.ts
+│   ├── config/
+│   │   ├── app-config.module.ts
+│   │   └── app-config.service.ts
+│   ├── health/
+│   │   ├── health.module.ts
+│   │   ├── health.controller.ts
+│   │   └── health.service.ts
 │   ├── app.module.ts
-│   ├── app.service.ts
 │   └── main.ts
 ├── test/
 ├── package.json
 ├── pnpm-lock.yaml
-├── tsconfig.json
 └── README.md
 ```
 
@@ -95,11 +98,30 @@ HTTP status: `200 OK`
 ```json
 {
   "status": "ok",
-  "service": "onework-api"
+  "service": "onework-api",
+  "environment": "development"
 }
 ```
 
 This endpoint verifies that the API process is responding. It does not yet verify database connectivity or the health of external services.
+
+## Architecture
+
+### Modules
+
+Modules organize related backend functionality. `AppModule` is the root module, and `HealthModule` owns the health endpoint.
+
+### Controllers
+
+Controllers receive HTTP requests and call the relevant service.
+
+### Providers and services
+
+Providers are classes that NestJS can manage through its dependency injection container. `HealthService` contains health-response logic, while `AppConfigService` reads application configuration.
+
+### Dependency injection
+
+Services are injected through constructors. A module must register a provider and export it when another module needs to consume it.
 
 ## Build
 
@@ -130,11 +152,12 @@ Run the project's configured test scripts when available. The repository current
 ## Development Roadmap
 
 1. NestJS setup and health endpoint
-2. PostgreSQL and Prisma integration
-3. Authentication and authorization
-4. Organizations and membership
-5. Projects and task management
-6. Testing, deployment, and production hardening
+2. Modules, providers, dependency injection and configuration
+3. PostgreSQL and Prisma integration
+4. Authentication and authorization
+5. Organizations and membership
+6. Projects and task management
+7. Testing, deployment, and production hardening
 
 ## Git Workflow
 
